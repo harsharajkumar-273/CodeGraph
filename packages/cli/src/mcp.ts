@@ -11,7 +11,7 @@ import type { Flags } from './commands';
 import { Workspace, type ProposedFile } from './workspace';
 
 const exec = promisify(execFile);
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 
 interface Tool {
   name: string;

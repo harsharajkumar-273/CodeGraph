@@ -2,7 +2,7 @@
 
 All notable changes to [`codegraph-engine`](https://www.npmjs.com/package/codegraph-engine).
 
-## Unreleased
+## 0.3.0 — 2026-12-14
 
 ### Fixed
 - **Every call to a removed function is reported**, not one per calling function (a function that called the removed one three times showed only one line). Found by the mutation benchmark.
