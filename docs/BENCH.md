@@ -1,4 +1,4 @@
-# Breaking-change benchmark: Hono and Immer
+# Breaking-change benchmark: TypeScript (Hono, Immer) and Go (Cobra, Gin)
 
 Harness and method: [`bench/README.md`](../bench/README.md). Every edit is made in memory; the TypeScript compiler says whether it
 breaks the build and which call sites it binds to the declaration. Reviewers are scored on that, not on anyone's opinion.
@@ -65,9 +65,63 @@ one; its lines are mostly not calls. The always-"ok" floor catches nothing, as i
   reports that the compiler did not list are in `.js` test files; in Hono, 24 of 42 are in test files whose calls do not bind. The
   true precision is higher than the table says, by an amount this benchmark cannot measure.
 
+## Go: Cobra and Gin
+
+Truth is the Go type checker (`go/types` through `go/packages`, in `bench/truth/go-truth/`): tests are loaded, dependencies are
+type-checked from source so one broken package does not hide errors in the packages that import it, and the edited file is
+served from memory. Call sites are the calls the checker binds to each declaration. Only files built for linux/amd64 are seen,
+the same as CodeGraph's indexer. Cobra `adbc8813` and Gin `0f09c3a9`, the commits `docs/ORACLE-EVAL.md` used; seed 7, 20 edits
+per kind. Raw results: `bench/results/cobra-adbc8813.json`, `bench/results/gin-0f09c3a9.json`.
+
+```bash
+npm run bench -- <cobra> --lang go --per-kind 20 --seed 7
+```
+
+Cobra:
+
+| edit | n | caught | false alarms | site recall | site precision |
+|---|---|---|---|---|---|
+| remove | 20 | 95% (19/20) | n/a | 100% (239/240) | 100% (239/239) |
+| add-param | 20 | 95% (19/20) | n/a | 100% (244/245) | 100% (244/244) |
+| body-edit | 20 | n/a | 0% (0/20) | | |
+| add-func | 20 | n/a | 0% (0/20) | | |
+| remove-unused | 9 | 0% (0/8) | 0% (0/1) | | |
+
+Gin:
+
+| edit | n | caught | false alarms | site recall | site precision |
+|---|---|---|---|---|---|
+| remove | 20 | 95% (19/20) | n/a | 94% (99/105) | 100% (99/99) |
+| add-param | 20 | 100% (19/19) | 0% (0/1) | 100% (105/105) | 100% (105/105) |
+| body-edit | 20 | n/a | 0% (0/20) | | |
+| add-func | 20 | n/a | 0% (0/20) | | |
+| remove-unused | 13 | 0% (0/3) | 0% (0/10) | | |
+
+Grep on the same edits: it catches every `remove` and `add-param` but its lines are 34-46% real call sites (recall 34-35% on
+Cobra, 83% on Gin), and it flags all 10 of Gin's harmless `init` removals. The always-"ok" floor catches nothing.
+
+What it misses (every Go miss, opened where marked):
+
+- **Removing a function that is only used as a value** (Cobra `NoArgs` in `Args: NoArgs`; 8 of 8 Cobra `remove-unused`, of
+  which I opened `appendIfNotPresent`, `defaultUsageFunc` and `emptyRun`: map entry, returned function, struct field; Gin
+  `somefunction`, passed as an argument; Gin's 3 `remove-unused` misses were not opened). The compiler message for every Cobra
+  one is `undefined: <name>`. CodeGraph tracks calls, not references: the same gap as Immer's, now in a second language.
+- **A method call on a value whose type came from a multi-value return** (Gin `Context.Error`, 6 call sites in
+  `context_test.go`, e.g. `c, _ := CreateTestContext(...)` then `c.Error(...)`). Confirmed by reading the code. Cobra's
+  `Command.SetArgs`, one site in `flag_groups_test.go`, was not opened.
+- Both Go site-recall figures below 100% come from those two cases only.
+
+Go-specific limits:
+
+- Gin's `remove-unused` set is mostly `init` functions (10 of 13), which nobody calls and whose removal is harmless, so its
+  "false alarms 0/10" is a weak result. A removal that leaves an import unused is a compile error in Go; I did not check whether
+  any Gin edit failed that way (all the Cobra ones failed with `undefined`).
+- `add-param` skips functions with unnamed or variadic parameters, `main` and `init` (a named parameter cannot be mixed in).
+- Same limits as TypeScript: two repositories, one seed, mechanical edits, no external bot scored.
+
 ## What the numbers do not show
 
-- TypeScript only; Go and Python are not run. Two repositories, one seed. Several cells rest on 1 to 5 edits (listed with counts).
+- TypeScript and Go; Python is not run. Two repositories per language, one seed. Several cells rest on 1 to 5 edits (listed with counts).
 - The edits are mechanical (a removal, a required parameter). A reviewer's ability to notice a subtle behavioural change is not tested.
 - `check_change` is given the new text of the edited file; a reviewer reading a pull request diff has a different job. No external
   review bot has been scored: that needs a GitHub organisation, the bots installed and their consent, and is a separate step.

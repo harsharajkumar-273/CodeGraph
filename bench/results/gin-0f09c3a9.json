@@ -1,0 +1,497 @@
+{
+ "root": "/tmp/claude-0/s/422317143596/scratchpad/repos/gin",
+ "commit": "0f09c3a9b4626d9fe9979cf4d0521d6ae32ab646",
+ "seed": 7,
+ "perKind": 20,
+ "results": [
+  {
+   "reviewer": "codegraph",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 20,
+     "flagged": 19,
+     "caught": 19,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 105,
+     "siteTool": 99,
+     "siteHit": 99
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 19,
+     "flagged": 19,
+     "caught": 19,
+     "sound": 1,
+     "falseAlarms": 0,
+     "siteTruth": 105,
+     "siteTool": 105,
+     "siteHit": 105
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 13,
+     "broken": 3,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 10,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "remove:utils_test.go#somefunction",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:context_test.go#handlerNameTest",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:gin_test.go#formatAsDate",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:context_test.go#handlerNameTest2",
+     "truth": "breaks",
+     "said": "ok"
+    }
+   ],
+   "medianMs": 404
+  },
+  {
+   "reviewer": "grep",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 20,
+     "flagged": 20,
+     "caught": 20,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 105,
+     "siteTool": 238,
+     "siteHit": 87
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 19,
+     "flagged": 20,
+     "caught": 19,
+     "sound": 1,
+     "falseAlarms": 1,
+     "siteTruth": 105,
+     "siteTool": 259,
+     "siteHit": 87
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 13,
+     "broken": 3,
+     "flagged": 13,
+     "caught": 3,
+     "sound": 10,
+     "falseAlarms": 10,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "add-param:utils_test.go#somefunction",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:mode_test.go#init",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:utils_test.go#init",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:logger_test.go#init",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:binding/json_test.go#init",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:mode.go#init",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:gin_test.go#init",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:routergroup_test.go#init",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:codec/json/json.go#init",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:response_writer_test.go#init",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:ginS/gins_test.go#init",
+     "truth": "ok",
+     "said": "breaking"
+    }
+   ],
+   "medianMs": null
+  },
+  {
+   "reviewer": "noop",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 20,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 105,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 19,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 1,
+     "falseAlarms": 0,
+     "siteTruth": 105,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 13,
+     "broken": 3,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 10,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "remove:context.go#Context.BSON",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:tree_test.go#catchPanic",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:binding/form_mapping.go#mapFormByTag",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:context.go#Context.AsciiJSON",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:context.go#Context.BindJSON",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:context.go#Context.GetUint",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:context.go#Context.Scheme",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:context.go#Context.QueryArray",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:gin.go#HandlersChain.Last",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:routes_test.go#testRouteNotOK2",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:context.go#Context.ShouldBindBodyWith",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:ginS/gins.go#Static",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:render/toml.go#TOML.Render",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:gin.go#serveError",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:recovery.go#Recovery",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:context.go#Context.GetInt64",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:utils_test.go#somefunction",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:internal/bytesconv/bytesconv.go#StringToBytes",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:context.go#Context.GetPostFormArray",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:context.go#Context.Error",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:context.go#Context.BSON",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:tree_test.go#catchPanic",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:binding/form_mapping.go#mapFormByTag",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:context.go#Context.AsciiJSON",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:context.go#Context.BindJSON",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:context.go#Context.GetUint",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:context.go#Context.Scheme",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:context.go#Context.QueryArray",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:gin.go#HandlersChain.Last",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:routes_test.go#testRouteNotOK2",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:context.go#Context.ShouldBindBodyWith",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:ginS/gins.go#Static",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:render/toml.go#TOML.Render",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:gin.go#serveError",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:recovery.go#Recovery",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:context.go#Context.GetInt64",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:internal/bytesconv/bytesconv.go#StringToBytes",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:context.go#Context.GetPostFormArray",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:context.go#Context.Error",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:context_test.go#handlerNameTest",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:gin_test.go#formatAsDate",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:context_test.go#handlerNameTest2",
+     "truth": "breaks",
+     "said": "ok"
+    }
+   ],
+   "medianMs": null
+  }
+ ]
+}

@@ -8,14 +8,14 @@ import { score, table } from './score';
 const args = process.argv.slice(2);
 const flag = (name: string, d: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : d; };
 const repo = args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
-if (!repo) { console.error('usage: tsx bench/run.ts <repo> [--per-kind 20] [--seed 7] [--reviewers codegraph,grep,noop] [--src <regex>] [--tsconfig <name>] [--out bench/out]'); process.exit(2); }
+if (!repo) { console.error('usage: tsx bench/run.ts <repo> [--per-kind 20] [--seed 7] [--reviewers codegraph,grep,noop] [--lang ts|go] [--src <regex>] [--tsconfig <name>] [--out bench/out]'); process.exit(2); }
 const perKind = Number(flag('per-kind', '20'));
 const seed = Number(flag('seed', '7'));
 const out = resolve(flag('out', 'bench/out'));
 mkdirSync(out, { recursive: true });
 
 const log = (s: string) => console.error(s);
-const set = await generate(repo, perKind, seed, log, flag('src', 'packages/.*/src/'), flag('tsconfig', 'tsconfig.json'));
+const set = await generate(repo, perKind, seed, log, flag('src', '') || undefined, flag('tsconfig', 'tsconfig.json'), flag('lang', 'ts') as 'ts' | 'go');
 writeFileSync(join(out, 'mutants.json'), JSON.stringify(set, null, 1));
 log(`${set.mutants.length} mutants`);
 const results: unknown[] = [];
