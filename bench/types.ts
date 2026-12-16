@@ -5,7 +5,7 @@ export type MutationKind = 'remove' | 'add-param' | 'body-edit' | 'add-func' | '
 /** One constructed edit, with what the language's compiler says about it. */
 export interface Mutant {
   id: string;
-  lang: 'ts';
+  lang: 'ts' | 'go';
   kind: MutationKind;
   /** `file#Qualified.name` of the function the edit targets (empty for add-func). */
   symbol: string;

@@ -1,0 +1,501 @@
+{
+ "root": "/tmp/claude-0/s/422317143596/scratchpad/repos/cobra",
+ "commit": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+ "seed": 7,
+ "perKind": 20,
+ "results": [
+  {
+   "reviewer": "codegraph",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 20,
+     "flagged": 19,
+     "caught": 19,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 240,
+     "siteTool": 239,
+     "siteHit": 239
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 20,
+     "flagged": 19,
+     "caught": 19,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 245,
+     "siteTool": 244,
+     "siteHit": 244
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 9,
+     "broken": 8,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 1,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "remove:args.go#NoArgs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:args.go#NoArgs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:doc/cmd_test.go#emptyRun",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:command.go#defaultHelpFunc",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:completions_test.go#validArgsFunc2",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:completions_test.go#validArgsFunc",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:cobra.go#appendIfNotPresent",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:command_test.go#emptyRun",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:command.go#defaultUsageFunc",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:command.go#defaultVersionFunc",
+     "truth": "breaks",
+     "said": "ok"
+    }
+   ],
+   "medianMs": 215
+  },
+  {
+   "reviewer": "grep",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 20,
+     "flagged": 20,
+     "caught": 20,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 240,
+     "siteTool": 178,
+     "siteHit": 81
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 20,
+     "flagged": 20,
+     "caught": 20,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 245,
+     "siteTool": 200,
+     "siteHit": 85
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 9,
+     "broken": 8,
+     "flagged": 8,
+     "caught": 8,
+     "sound": 1,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [],
+   "medianMs": null
+  },
+  {
+   "reviewer": "noop",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 20,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 240,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 20,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 245,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 9,
+     "broken": 8,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 1,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "remove:powershell_completions.go#genPowerShellComp",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:command.go#Command.SetArgs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:flag_groups.go#hasAllFlags",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:completions.go#CompDebug",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:command.go#Command.CalledAs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:doc/rest_docs.go#GenReSTTree",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:command_test.go#executeCommandWithContextC",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:doc/man_docs_test.go#assertNextLineEquals",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:command.go#Command.HasAlias",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:completions.go#Command.initCompleteCmd",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:command.go#Command.RemoveCommand",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:doc/man_docs.go#GenMan",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:args.go#NoArgs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:command.go#Command.UsageFunc",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:args.go#ArbitraryArgs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:fish_completions.go#genFishComp",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:command.go#Command.ValidateRequiredFlags",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:command.go#Command.Flags",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:completions.go#getFlagNameCompletions",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:doc/man_docs_test.go#assertNoErr",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:powershell_completions.go#genPowerShellComp",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:command.go#Command.SetArgs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:completions.go#CompDebug",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:command.go#Command.CalledAs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:doc/rest_docs.go#GenReSTTree",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:doc/man_docs_test.go#assertNextLineEquals",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:command.go#Command.HasAlias",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:completions.go#Command.initCompleteCmd",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:doc/man_docs.go#GenMan",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:args.go#NoArgs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:command.go#Command.UsageFunc",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:args.go#ArbitraryArgs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:fish_completions.go#genFishComp",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:command.go#Command.ValidateRequiredFlags",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:command.go#Command.Flags",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:completions.go#getFlagNameCompletions",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:doc/man_docs_test.go#assertNoErr",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:args.go#MinimumNArgs",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:command.go#Command.ExecuteContext",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:bash_completions.go#writeArgAliases",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:doc/cmd_test.go#emptyRun",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:command.go#defaultHelpFunc",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:completions_test.go#validArgsFunc2",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:completions_test.go#validArgsFunc",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:cobra.go#appendIfNotPresent",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:command_test.go#emptyRun",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:command.go#defaultUsageFunc",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:command.go#defaultVersionFunc",
+     "truth": "breaks",
+     "said": "ok"
+    }
+   ],
+   "medianMs": null
+  }
+ ]
+}
