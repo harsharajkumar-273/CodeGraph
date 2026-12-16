@@ -1,0 +1,522 @@
+{
+ "root": "/tmp/claude-0/s/422317143596/scratchpad/repos/immer",
+ "commit": "a42c121e5ee740aec9b4f128e93858dacbe3847e",
+ "seed": 7,
+ "perKind": 20,
+ "results": [
+  {
+   "reviewer": "codegraph",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 15,
+     "flagged": 16,
+     "caught": 15,
+     "sound": 5,
+     "falseAlarms": 1,
+     "siteTruth": 50,
+     "siteTool": 142,
+     "siteHit": 48
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 19,
+     "flagged": 20,
+     "caught": 19,
+     "sound": 1,
+     "falseAlarms": 1,
+     "siteTruth": 44,
+     "siteTool": 309,
+     "siteHit": 44
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 10,
+     "broken": 10,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "remove:src/plugins/mapset.ts#enableMapSet.DraftMap.get",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "add-param:src/utils/common.ts#isModified",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:src/plugins/patches.ts#enablePatches.getPath",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/arrayMethods.ts#enableArrayMethods.isArrayOperationMethod",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/patches.ts#enablePatches.generateReplacementPatches_",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/mapset.ts#enableMapSet.proxySet_",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/arrayMethods.ts#enableArrayMethods.createMethodInterceptor",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/patches.ts#enablePatches.generatePatches_",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/mapset.ts#enableMapSet.proxyMap_",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/mapset.ts#enableMapSet.fixSetContents",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/utils/common.ts#dontMutateFrozenCollections",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/patches.ts#enablePatches.applyPatches_",
+     "truth": "breaks",
+     "said": "ok"
+    }
+   ],
+   "medianMs": 325
+  },
+  {
+   "reviewer": "grep",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 15,
+     "flagged": 20,
+     "caught": 15,
+     "sound": 5,
+     "falseAlarms": 5,
+     "siteTruth": 50,
+     "siteTool": 351,
+     "siteHit": 45
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 19,
+     "flagged": 20,
+     "caught": 19,
+     "sound": 1,
+     "falseAlarms": 1,
+     "siteTruth": 44,
+     "siteTool": 358,
+     "siteHit": 38
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 10,
+     "broken": 10,
+     "flagged": 10,
+     "caught": 10,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "remove:src/plugins/mapset.ts#enableMapSet.DraftMap.entries",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove:src/plugins/mapset.ts#enableMapSet.DraftMap.get",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove:src/plugins/mapset.ts#enableMapSet.DraftMap.has",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove:src/plugins/mapset.ts#enableMapSet.DraftMap.values",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove:src/plugins/mapset.ts#enableMapSet.DraftMap.set",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "add-param:src/utils/common.ts#isModified",
+     "truth": "ok",
+     "said": "breaking"
+    }
+   ],
+   "medianMs": null
+  },
+  {
+   "reviewer": "noop",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 15,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 5,
+     "falseAlarms": 0,
+     "siteTruth": 50,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 19,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 1,
+     "falseAlarms": 0,
+     "siteTruth": 44,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 10,
+     "broken": 10,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "remove:src/core/finalize.ts#maybeFreeze",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/utils/common.ts#isModified",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/core/finalize.ts#updateDraftInParent",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/core/finalize.ts#registerChildFinalizationCallback",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/core/proxy.ts#isRelocatedBaseRef",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/core/scope.ts#leaveScope",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/plugins/arrayMethods.ts#enableArrayMethods.handleInsertedValues",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/core/proxy.ts#prepareCopy",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/plugins/patches.ts#enablePatches.generatePatchesFromAssigned",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/utils/common.ts#each",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/core/current.ts#current",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/plugins/arrayMethods.ts#enableArrayMethods.isNonMutatingArrayMethod",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/plugins/patches.ts#enablePatches.generateSetPatches",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/utils/common.ts#isDraftable",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/plugins/arrayMethods.ts#enableArrayMethods.normalizeSliceIndex",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/mapset.ts#enableMapSet.DraftMap.entries",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/core/finalize.ts#registerChildFinalizationCallback",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/core/proxy.ts#isRelocatedBaseRef",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/core/scope.ts#leaveScope",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/arrayMethods.ts#enableArrayMethods.handleInsertedValues",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/mapset.ts#enableMapSet.DraftMap.get",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/mapset.ts#enableMapSet.DraftMap.has",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/mapset.ts#enableMapSet.DraftMap.values",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/core/proxy.ts#prepareCopy",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/patches.ts#enablePatches.generatePatchesFromAssigned",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/core/current.ts#current",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/mapset.ts#enableMapSet.DraftMap.set",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/arrayMethods.ts#enableArrayMethods.isNonMutatingArrayMethod",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/patches.ts#enablePatches.generateSetPatches",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/utils/common.ts#isDraftable",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/arrayMethods.ts#enableArrayMethods.normalizeSliceIndex",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/patches.ts#enablePatches.resolvePath",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/utils/common.ts#is",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/plugins/arrayMethods.ts#enableArrayMethods.exitOperation",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/patches.ts#enablePatches.getPath",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/arrayMethods.ts#enableArrayMethods.isArrayOperationMethod",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/patches.ts#enablePatches.generateReplacementPatches_",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/mapset.ts#enableMapSet.proxySet_",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/arrayMethods.ts#enableArrayMethods.createMethodInterceptor",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/patches.ts#enablePatches.generatePatches_",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/mapset.ts#enableMapSet.proxyMap_",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/mapset.ts#enableMapSet.fixSetContents",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/utils/common.ts#dontMutateFrozenCollections",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/plugins/patches.ts#enablePatches.applyPatches_",
+     "truth": "breaks",
+     "said": "ok"
+    }
+   ],
+   "medianMs": null
+  }
+ ]
+}

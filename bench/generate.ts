@@ -9,19 +9,19 @@ import type { MutantSet, Mutant, MutationKind } from './types';
 
 const PLAN: MutationKind[] = ['remove', 'add-param', 'body-edit', 'add-func', 'remove-unused'];
 
-export async function generate(repo: string, perKind: number, seed: number, log: (s: string) => void = () => {}): Promise<MutantSet> {
+export async function generate(repo: string, perKind: number, seed: number, log: (s: string) => void = () => {}, srcPattern = 'packages/.*/src/', tsconfig = 'tsconfig.json'): Promise<MutantSet> {
   const root = resolve(repo);
   let s = seed;
   const rnd = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
   const shuffle = <T>(xs: T[]) => xs.map((x) => [rnd(), x] as const).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
 
-  const truth = tsTruth(root);
+  const truth = tsTruth(root, tsconfig);
   const snap = await new Workspace(root, 0).current();
   const g = snap.index.graph;
   const base = truth.errors();
   log(`baseline: ${snap.files.size} files, ${base.size} compiler errors already present`);
 
-  const funcs = g.nodes(['function', 'method']).filter((n) => n.file && n.startLine && /packages\/.*\/src\//.test(n.file) && /\.tsx?$/.test(n.file) && !n.qualifiedName?.includes('.<'));
+  const funcs = g.nodes(['function', 'method']).filter((n) => n.file && n.startLine && new RegExp(srcPattern).test(n.file) && /\.tsx?$/.test(n.file) && !n.qualifiedName?.includes('.<'));
   const callers = (id: string) => g.incoming(id, ['calls']).length;
   const called = shuffle(funcs.filter((n) => callers(n.id) > 0));
   const uncalled = shuffle(funcs.filter((n) => callers(n.id) === 0 && n.kind === 'function' && n.exported === false));
@@ -33,6 +33,7 @@ export async function generate(repo: string, perKind: number, seed: number, log:
     for (const n of pool[kind]) {
       if (done >= perKind) break;
       const path = n.file!;
+      if (!truth.inProgram(path)) continue;
       const text = snap.files.get(path)!;
       const found = findDecl(text, path, n.startLine!);
       if (!found || (kind === 'add-param' && !canAddParam(found.d))) continue;

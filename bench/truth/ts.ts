@@ -7,11 +7,13 @@ export interface TsTruth {
   errors(over?: { path: string; text: string }): Map<string, string>;
   /** Call sites (calls, `new`, JSX) that the compiler binds to the declaration whose name starts at `namePos`. */
   callSitesOf(path: string, namePos: number): string[];
+  /** Whether the compiler sees this file at all. An edit to a file it never reads cannot be judged, so it is not a mutant. */
+  inProgram(path: string): boolean;
 }
 
-export function tsTruth(root: string): TsTruth {
-  const cfgPath = ts.findConfigFile(root, ts.sys.fileExists, 'tsconfig.json');
-  if (!cfgPath) throw new Error(`no tsconfig.json under ${root}`);
+export function tsTruth(root: string, configName = 'tsconfig.json'): TsTruth {
+  const cfgPath = ts.findConfigFile(root, ts.sys.fileExists, configName);
+  if (!cfgPath) throw new Error(`no ${configName} under ${root}`);
   const cfg = ts.parseJsonConfigFileContent(ts.readConfigFile(cfgPath, ts.sys.readFile).config, ts.sys, dirname(cfgPath));
   const rel = (f: string) => relative(root, f).split(sep).join('/');
 
@@ -58,6 +60,7 @@ export function tsTruth(root: string): TsTruth {
 
   return {
     errors,
+    inProgram: (path) => !!base().program.getSourceFile(resolve(root, path)),
     callSitesOf(path, namePos) {
       const { program, checker, index } = base();
       const sf = program.getSourceFile(resolve(root, path));
