@@ -1,0 +1,462 @@
+{
+ "root": "/tmp/claude-0/s/422317143596/scratchpad/repos/hono",
+ "commit": "5ca49b0720755c585c9a9835f0a479ceea36fb52",
+ "seed": 7,
+ "perKind": 20,
+ "results": [
+  {
+   "reviewer": "codegraph",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 17,
+     "flagged": 14,
+     "caught": 14,
+     "sound": 3,
+     "falseAlarms": 0,
+     "siteTruth": 69,
+     "siteTool": 85,
+     "siteHit": 69
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 18,
+     "flagged": 20,
+     "caught": 18,
+     "sound": 2,
+     "falseAlarms": 2,
+     "siteTruth": 53,
+     "siteTool": 79,
+     "siteHit": 53
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 2,
+     "broken": 2,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "remove:src/adapter/aws-lambda/handler.ts#EventV1Processor.setCookiesToResult",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/adapter/aws-lambda/handler.ts#LatticeV2Processor.getHeaders",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/adapter/aws-lambda/handler.ts#LatticeV2Processor.setCookiesToResult",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/hono.test.ts#CustomError.getResponse",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "add-param:src/router/reg-exp-router/prepared-router.ts#PreparedRegExpRouter.buildAllMatchers",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove-unused:src/middleware/request-id/index.test.ts#generateWord",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/middleware/request-id/index.test.ts#generateDoubleRequestId",
+     "truth": "breaks",
+     "said": "ok"
+    }
+   ],
+   "medianMs": 1555
+  },
+  {
+   "reviewer": "grep",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 17,
+     "flagged": 19,
+     "caught": 16,
+     "sound": 3,
+     "falseAlarms": 3,
+     "siteTruth": 69,
+     "siteTool": 239,
+     "siteHit": 40
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 18,
+     "flagged": 20,
+     "caught": 18,
+     "sound": 2,
+     "falseAlarms": 2,
+     "siteTruth": 53,
+     "siteTool": 261,
+     "siteHit": 29
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 2,
+     "broken": 2,
+     "flagged": 2,
+     "caught": 2,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "remove:src/hono.test.ts#CustomError.getResponse",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove:src/context.ts#Context.#newResponse",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/router/reg-exp-router/prepared-router.ts#PreparedRegExpRouter.buildAllMatchers",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "remove:src/jsx/base.ts#JSXFunctionNode.toStringToBuffer",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "add-param:src/hono.test.ts#CustomError.getResponse",
+     "truth": "ok",
+     "said": "breaking"
+    },
+    {
+     "id": "add-param:src/router/reg-exp-router/prepared-router.ts#PreparedRegExpRouter.buildAllMatchers",
+     "truth": "ok",
+     "said": "breaking"
+    }
+   ],
+   "medianMs": null
+  },
+  {
+   "reviewer": "noop",
+   "kinds": [
+    {
+     "kind": "remove",
+     "n": 20,
+     "broken": 17,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 3,
+     "falseAlarms": 0,
+     "siteTruth": 69,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-param",
+     "n": 20,
+     "broken": 18,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 2,
+     "falseAlarms": 0,
+     "siteTruth": 53,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "body-edit",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "add-func",
+     "n": 20,
+     "broken": 0,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 20,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    },
+    {
+     "kind": "remove-unused",
+     "n": 2,
+     "broken": 2,
+     "flagged": 0,
+     "caught": 0,
+     "sound": 0,
+     "falseAlarms": 0,
+     "siteTruth": 0,
+     "siteTool": 0,
+     "siteHit": 0
+    }
+   ],
+   "disagreements": [
+    {
+     "id": "remove:src/utils/color.ts#getColorEnabledAsync",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/utils/jwt/jwt.test.ts#generateECDSAKey",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/middleware/jwk/index.test.ts#inFuture",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/middleware/jwt/jwt.ts#unauthorizedResponse",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/middleware/secure-headers/secure-headers.ts#setHeaders",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/adapter/aws-lambda/handler.ts#EventProcessor.getDomainName",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/context.ts#Context.#newResponse",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/helper/css/index.test.tsx#toString",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/router/reg-exp-router/node.ts#Node.buildRegExpStr",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/adapter/aws-lambda/handler.ts#EventProcessor.createRequest",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/utils/jwt/jwt.test.ts#exportPEMPublicKey",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/adapter/aws-lambda/handler.ts#EventV1Processor.setCookiesToResult",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/middleware/jwk/jwk.ts#unauthorizedResponse",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/jsx/hooks/index.ts#useRef",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/adapter/aws-lambda/handler.ts#LatticeV2Processor.getHeaders",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/adapter/aws-lambda/handler.ts#LatticeV2Processor.setCookiesToResult",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove:src/router/pattern-router/router.ts#PatternRouter.match",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/utils/color.ts#getColorEnabledAsync",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/utils/jwt/jwt.test.ts#generateECDSAKey",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/middleware/jwk/index.test.ts#inFuture",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/middleware/jwt/jwt.ts#unauthorizedResponse",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/middleware/secure-headers/secure-headers.ts#setHeaders",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/adapter/aws-lambda/handler.ts#EventProcessor.getDomainName",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/helper/css/index.test.tsx#toString",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/router/reg-exp-router/node.ts#Node.buildRegExpStr",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/jsx/base.ts#JSXFunctionNode.toStringToBuffer",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/adapter/aws-lambda/handler.ts#EventProcessor.createRequest",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/utils/jwt/jwt.test.ts#exportPEMPublicKey",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/adapter/aws-lambda/handler.ts#EventV1Processor.setCookiesToResult",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/middleware/jwk/jwk.ts#unauthorizedResponse",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/adapter/aws-lambda/handler.ts#LatticeV2Processor.getHeaders",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/adapter/aws-lambda/handler.ts#LatticeV2Processor.setCookiesToResult",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/router/pattern-router/router.ts#PatternRouter.match",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/adapter/aws-lambda/handler.ts#LatticeV2Processor.getPath",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "add-param:src/jsx/dom/context.test.tsx#runner",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/middleware/request-id/index.test.ts#generateWord",
+     "truth": "breaks",
+     "said": "ok"
+    },
+    {
+     "id": "remove-unused:src/middleware/request-id/index.test.ts#generateDoubleRequestId",
+     "truth": "breaks",
+     "said": "ok"
+    }
+   ],
+   "medianMs": null
+  }
+ ]
+}

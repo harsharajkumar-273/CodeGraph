@@ -23,8 +23,8 @@ Three stages, joined by JSON files in `--out` (`bench/out` is gitignored):
 
 Limits, so the numbers are read correctly:
 
-- TypeScript only so far. Go and Python need their own truth (`go build`, a type checker) and are not done.
-- The only repository so far is CodeGraph itself, the one the tool was developed on. Treat results as a harness check,
+- TypeScript only so far. Go and Python need their own truth (`go build`, a type checker) and are not done. Results for Hono and Immer: `docs/BENCH.md`.
+- Reproduction on CodeGraph itself (the one the tool was developed on) is a harness check;
   not as a measure of accuracy elsewhere. Run it on repositories nobody tuned on before quoting a number.
 - A reviewer that gets only the new text of one file (as `check_change` does) has an easier job than one that must read a
   diff; the adapters say what each is given.

@@ -30,7 +30,7 @@ export function score(set: MutantSet, fs: FindingSet): Score {
   return { reviewer: fs.reviewer, kinds: [...kinds.values()], disagreements, medianMs: ms.length ? ms[Math.floor(ms.length / 2)] : null };
 }
 
-const pct = (a: number, b: number) => (b ? `${Math.round((100 * a) / b)}%` : 'n/a');
+const pct = (a: number, b: number) => (b ? `${Math.round((100 * a) / b)}% (${a}/${b})` : 'n/a');
 
 export function table(s: Score): string {
   const rows = ['| edit | n | compiler: broken | flagged | caught | false alarms | site recall | site precision |', '|---|---|---|---|---|---|---|---|'];
