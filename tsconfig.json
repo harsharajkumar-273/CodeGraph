@@ -13,6 +13,6 @@
     "isolatedModules": true,
     "types": ["node"]
   },
-  "include": ["packages/*/src/**/*", "packages/*/test/**/*"],
-  "exclude": ["node_modules", "fixtures", "**/dist"]
+  "include": ["packages/*/src/**/*", "packages/*/test/**/*", "bench/**/*"],
+  "exclude": ["node_modules", "fixtures", "**/dist", "bench/out"]
 }

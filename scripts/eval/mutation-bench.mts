@@ -1,3 +1,4 @@
+// Superseded by bench/ (reviewer-agnostic, same edits and same compiler truth); kept so docs/AGENT-EVAL.md and docs/eval/mutation-ts-self.json stay reproducible as written.
 // Does `check_change` catch a breaking edit before it is written? Mutation test with the TypeScript compiler as ground truth.
 //
 //   npx tsx scripts/eval/mutation-bench.mts <repo-dir> [perKind=15] [seed=1] [out.json]
