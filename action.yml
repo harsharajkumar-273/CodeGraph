@@ -1,5 +1,5 @@
-name: CodeGraph impact comment
-description: Comments on a pull request with the functions, files and tests that its changes can reach.
+name: CodeGraph PR impact
+description: Comments on each pull request with what its changes can break, and which tests to run.
 author: harsharajkumar-273
 branding:
   icon: git-pull-request

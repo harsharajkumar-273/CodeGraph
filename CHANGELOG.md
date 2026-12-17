@@ -2,6 +2,15 @@
 
 All notable changes to [`codegraph-engine`](https://www.npmjs.com/package/codegraph-engine).
 
+## Unreleased
+
+### Added
+- **A breaking-change benchmark** (`bench/`, results in `docs/BENCH.md`): seeded edits to real repositories judged by the TypeScript compiler and the Go type checker, scoring CodeGraph, a text-search baseline and a do-nothing baseline. Run on Hono, Immer, Cobra and Gin; it found that removing a function used only as a value, and method calls on a value returned alongside an error, are missed.
+- `marketplace/`: the pull request action in a form that installs the published package, for a separate Marketplace repository (see `marketplace/README.md`).
+
+### Changed
+- The action's name and description are shorter and say what it does.
+
 ## 0.3.0 — 2026-12-14
 
 ### Fixed
