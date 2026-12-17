@@ -8,6 +8,22 @@
 
 ![CodeGraph's blast radius for url_for() in Flask: 40 symbols in 19 files, with the affected test files folded together](docs/screenshots/workspace.png)
 
+**Try it on your pull requests** (a free GitHub Action; it comments with what each change can break and which tests to run):
+
+```yaml
+on: pull_request
+permissions: { contents: read, pull-requests: write }
+jobs:
+  impact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: harsharajkumar-273/CodeGraph@main
+```
+
+Nothing leaves the runner unless you add the optional `anthropic-api-key`; see [On pull requests](#on-pull-requests). Results of testing it against text search and a do-nothing baseline on real repositories: [`docs/BENCH.md`](docs/BENCH.md).
+
 Paste a GitHub repository into the web app, or drop a folder, some files or a `.zip` from your computer, and it builds a multi-granular graph (folders → file imports → function calls → local variable dataflow). Nothing is uploaded: the parser is WebAssembly running in a Web Worker, and a GitHub repository is downloaded straight from GitHub into your tab. Then it answers:
 
 - **Blast radius** — *"If I change this function (or this diff), what else can break, how confident are we, and which tests should I run?"*
